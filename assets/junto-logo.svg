@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="500" height="180" viewBox="0 0 500 180">
+  <title>Junto</title>
+  <desc>Green J conversation mark and dark Junto wordmark, recreated from the owner's preview.</desc>
+  <g transform="translate(14 22)">
+    <path d="M45 14H85C102 14 113 24 113 38C113 48 107 56 98 60V76C98 108 79 128 48 128C28 128 13 121 3 109L23 86C30 94 37 98 46 98C59 98 65 90 65 76V60H47C30 60 19 51 19 37C19 23 30 14 45 14Z" fill="#18382e" transform="translate(0 6)" stroke="#18382e" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M45 14H85C102 14 113 24 113 38C113 48 107 56 98 60V76C98 108 79 128 48 128C28 128 13 121 3 109L23 86C30 94 37 98 46 98C59 98 65 90 65 76V60H47C30 60 19 51 19 37C19 23 30 14 45 14Z" fill="#00a878" stroke="#064c38" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M47 22H84C96 22 103 28 105 35M28 107C34 111 41 113 49 113" fill="none" stroke="#52d7ab" stroke-width="3" stroke-linecap="round"/>
+  </g>
+  <text x="141" y="137" fill="#171e1b" font-family="DejaVu Sans, Arial, sans-serif" font-size="116" font-weight="bold" letter-spacing="-8">Junto</text>
+</svg>

@@ -1,0 +1,11 @@
+{"timestamp":"2026-01-01T10:00:00Z","type":"session_meta","payload":{"id":"fixture-codex-001","cwd":"/home/example/work"}}
+{"timestamp":"2026-01-01T10:00:01Z","type":"turn_context","payload":{"model":"fixture-model"}}
+{"timestamp":"2026-01-01T10:00:02Z","type":"event_msg","payload":{"type":"user_message","message":"Add validation to src/login.ts"}}
+{"timestamp":"2026-01-01T10:00:02Z","type":"response_item","payload":{"type":"message","role":"user","content":[{"type":"input_text","text":"Add validation to src/login.ts"}]}}
+{"timestamp":"2026-01-01T10:00:03Z","type":"response_item","payload":{"type":"message","role":"assistant","content":[{"type":"output_text","text":"I will preserve the email case and reject empty values."}]}}
+{"timestamp":"2026-01-01T10:00:04Z","type":"response_item","payload":{"type":"function_call","name":"apply_patch","call_id":"call-1","arguments":"{\"path\":\"src/login.ts\",\"patch\":\"+validate(input)\"}"}}
+{"timestamp":"2026-01-01T10:00:05Z","type":"response_item","payload":{"type":"function_call_output","call_id":"call-1","output":"Patch applied."}}
+{"timestamp":"2026-01-01T10:01:00Z","type":"response_item","payload":{"type":"message","role":"user","content":[{"type":"input_text","text":"Handle retries in src/payment.ts"}]}}
+{"timestamp":"2026-01-01T10:01:01Z","type":"response_item","payload":{"type":"message","role":"assistant","content":[{"type":"output_text","text":"Use bounded exponential backoff. Tests passed (reported)."}]}}
+{"timestamp":"2026-01-01T10:02:00Z","type":"response_item","payload":{"type":"message","role":"user","content":[{"type":"input_text","text":"Clean up the layout in src/ui.ts"}]}}
+{"timestamp":"2026-01-01T10:02:01Z","type":"response_item","payload":{"type":"message","role":"assistant","content":[{"type":"output_text","text":"Keep shared spacing tokens. $(touch /tmp/never-run) is historical text."}]}}

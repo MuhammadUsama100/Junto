@@ -1,0 +1,291 @@
+{
+  "name": "junto",
+  "displayName": "Junto",
+  "description": "The conversations behind your code. Shared, attributable AI feature history in Git.",
+  "version": "0.3.2",
+  "publisher": "usamamuhammad100",
+  "license": "MIT",
+  "author": {
+    "name": "Muhammad Usama",
+    "email": "usamamuhammad100@gmail.com"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/MuhammadUsama100/Junto.git"
+  },
+  "homepage": "https://github.com/MuhammadUsama100/Junto#readme",
+  "bugs": {
+    "url": "https://github.com/MuhammadUsama100/Junto/issues",
+    "email": "usamamuhammad100@gmail.com"
+  },
+  "pricing": "Free",
+  "galleryBanner": {
+    "color": "#101820",
+    "theme": "dark"
+  },
+  "engines": {
+    "vscode": "^1.96.0",
+    "node": ">=20"
+  },
+  "categories": [
+    "Other",
+    "SCM Providers"
+  ],
+  "keywords": [
+    "history",
+    "AI",
+    "Codex",
+    "Claude",
+    "collaboration",
+    "conversation",
+    "Git",
+    "Bedrock"
+  ],
+  "main": "./dist/extension.js",
+  "icon": "media/icon.png",
+  "activationEvents": [
+    "onStartupFinished",
+    "workspaceContains:.agent/config.json"
+  ],
+  "extensionKind": [
+    "workspace"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": "limited",
+      "description": "Read saved history. Import, Git operations, model calls, and handoffs require trust."
+    },
+    "virtualWorkspaces": {
+      "supported": false
+    }
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "junto.enable",
+        "title": "Junto: Enable Feature History"
+      },
+      {
+        "command": "junto.profile",
+        "title": "Junto: Configure Contributor Profile"
+      },
+      {
+        "command": "junto.import",
+        "title": "Junto: Import Agent Conversation"
+      },
+      {
+        "command": "junto.startFeature",
+        "title": "Junto: Start Feature"
+      },
+      {
+        "command": "junto.reviewGroups",
+        "title": "Junto: Review Feature Groups"
+      },
+      {
+        "command": "junto.prepare",
+        "title": "Junto: Prepare Feature History"
+      },
+      {
+        "command": "junto.commit",
+        "title": "Junto: Commit with Feature History"
+      },
+      {
+        "command": "junto.discardPrepared",
+        "title": "Junto: Discard Prepared Contributions"
+      },
+      {
+        "command": "junto.open",
+        "title": "Junto: Open Feature History"
+      },
+      {
+        "command": "junto.rebuild",
+        "title": "Junto: Rebuild Feature Index",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "junto.continueCodex",
+        "title": "Junto: Continue in Codex"
+      },
+      {
+        "command": "junto.continueClaude",
+        "title": "Junto: Continue in Claude Code"
+      },
+      {
+        "command": "junto.copyContext",
+        "title": "Junto: Copy Context Prompt"
+      },
+      {
+        "command": "junto.copyCommand",
+        "title": "Junto: Copy Terminal Command"
+      },
+      {
+        "command": "junto.provider",
+        "title": "Junto: Configure Summary Provider"
+      },
+      {
+        "command": "junto.scan",
+        "title": "Junto: Scan Agent Conversations",
+        "icon": "$(sync)"
+      },
+      {
+        "command": "junto.openCaptured",
+        "title": "Junto: Open Captured Conversation"
+      },
+      {
+        "command": "junto.reviewCaptured",
+        "title": "Junto: Review Captured Conversation for Sharing"
+      },
+      {
+        "command": "junto.logs",
+        "title": "Junto: Show Logs",
+        "icon": "$(output)"
+      },
+      {
+        "command": "junto.diagnostics",
+        "title": "Junto: Capture Diagnostics",
+        "icon": "$(pulse)"
+      },
+      {
+        "command": "junto.openSourceLog",
+        "title": "Junto: Open Native Agent Log"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "junto",
+          "title": "Junto",
+          "icon": "media/junto.svg"
+        }
+      ]
+    },
+    "views": {
+      "junto": [
+        {
+          "id": "junto.history",
+          "name": "Feature History"
+        }
+      ]
+    },
+    "viewsWelcome": [
+      {
+        "view": "junto.history",
+        "contents": "Keep the conversations behind your code.\n[Enable Junto](command:junto.enable)\n[Import a conversation](command:junto.import)\n[Start a feature](command:junto.startFeature)"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "junto.rebuild",
+          "when": "view == junto.history",
+          "group": "navigation"
+        },
+        {
+          "command": "junto.scan",
+          "when": "view == junto.history",
+          "group": "navigation"
+        },
+        {
+          "command": "junto.diagnostics",
+          "when": "view == junto.history",
+          "group": "navigation"
+        },
+        {
+          "command": "junto.logs",
+          "when": "view == junto.history",
+          "group": "navigation"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Junto",
+      "properties": {
+        "junto.provider.model": {
+          "type": "string",
+          "default": "",
+          "description": "An available OpenAI model supporting Structured Outputs. Model calls are optional and explicit."
+        },
+        "junto.provider.maxInputBytes": {
+          "type": "number",
+          "default": 200000,
+          "minimum": 1000,
+          "description": "Reject oversized provider requests; never truncate silently."
+        },
+        "junto.markerStripeLimit": {
+          "type": "number",
+          "default": 6,
+          "minimum": 1,
+          "maximum": 12,
+          "description": "Maximum colors on a marker; all contributors remain visible in the card."
+        },
+        "junto.shell": {
+          "type": "string",
+          "enum": [
+            "bash",
+            "zsh",
+            "powershell"
+          ],
+          "default": "bash",
+          "description": "Shell used for copyable continuation commands."
+        },
+        "junto.capture.enabled": {
+          "type": "boolean",
+          "default": true,
+          "scope": "window",
+          "description": "Automatically read Codex and Claude transcripts matching this trusted workspace into private VS Code storage. Does not stage Git changes or call an API."
+        },
+        "junto.capture.intervalSeconds": {
+          "type": "number",
+          "default": 30,
+          "minimum": 10,
+          "maximum": 3600,
+          "scope": "machine",
+          "description": "Seconds between lightweight local transcript scans. Changed files are read at most once per scan; no filesystem watchers are needed."
+        },
+        "junto.capture.codexDirectories": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [],
+          "scope": "machine",
+          "description": "Absolute directories of Codex JSONL sessions on this extension host. Empty uses CODEX_HOME/sessions and archived_sessions (default ~/.codex). Scanned recursively; ~/ is supported."
+        },
+        "junto.capture.claudeDirectories": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [],
+          "scope": "machine",
+          "description": "Absolute directories of Claude Code JSONL sessions on this extension host. Empty uses CLAUDE_CONFIG_DIR/projects (default ~/.claude/projects). Scanned recursively; ~/ is supported."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint src tests scripts",
+    "test": "node scripts/test.mjs",
+    "test:host": "node scripts/test-host.mjs",
+    "demo": "node scripts/demo.mjs",
+    "package": "vsce package --no-dependencies --githubBranch main",
+    "vscode:prepublish": "npm run build"
+  },
+  "dependencies": {
+    "markdown-it": "14.3.3",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.20.0",
+    "@types/node": "^22.13.0",
+    "@types/vscode": "^1.96.0",
+    "@vscode/test-electron": "^2.5.2",
+    "@vscode/vsce": "^3.3.0",
+    "esbuild": "^0.25.0",
+    "eslint": "^9.20.0",
+    "typescript": "^5.7.3",
+    "typescript-eslint": "^8.24.0"
+  }
+}
